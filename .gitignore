@@ -5,3 +5,24 @@ db.sqlite3
 *.pyc
 .venv/
 staticfiles/
+
+# Archivos temporales de compilacion LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fls
+*.fdb_latexmk
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.xdv

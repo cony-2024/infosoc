@@ -1,1 +1,394 @@
-estado en cita es para pendiente, confirmada, cancelada
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pageanchor=false
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Beauty Corner}
+\rhead{Guía de uso}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\renewcommand{\contentsname}{Índice}
+
+\newcommand{\ruta}[1]{\texttt{/#1}}
+\newcommand{\boton}[1]{\textbf{#1}}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\Huge\bfseries Beauty Corner\par}
+    \vspace{0.5cm}
+    {\Large Guía de uso de la página web\par}
+    \vspace{1.5cm}
+    {\large Para clientes, profesionales y administradores\par}
+    \vfill
+    {\large Proyecto de documentación\par}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\pdfbookmark[1]{Índice}{indice}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Introducción}
+
+\textbf{Beauty Corner} es una página web para consultar los servicios del salón,
+reservar horas y gestionar las citas del día. El sitio distingue dos tipos de
+usuarios:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Público o clientas}: puede consultar servicios, elegir una
+    profesional y solicitar una reserva.
+    \item \textbf{Profesionales y administradores}: necesitan una cuenta de
+    usuario para ingresar al sistema.
+\end{itemize}
+
+Esta guía explica cómo utilizar cada sección sin realizar cambios técnicos en
+el programa. La versión publicada se encuentra disponible en
+\url{https://beautycorner-laserena.vercel.app/}. Esta es la dirección que deben
+utilizar las clientas, profesionales y administradores.
+
+\section{Acceso a la página}
+
+\subsection{Página pública}
+
+Cualquier persona puede consultar la página sin iniciar sesión. Desde el
+encabezado se puede navegar a:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Servicios}: catálogo disponible del salón.
+    \item \textbf{Trabajos}: galería de diseños realizados.
+    \item \textbf{Ubicación}: información de ubicación del salón.
+    \item \textbf{Reservar hora}: formulario para solicitar una cita.
+\end{itemize}
+
+También pueden utilizarse los enlaces del pie de página para abrir WhatsApp,
+Instagram, la política de privacidad o el acceso para profesionales.
+
+\subsection{Acceso de profesionales y administradores}
+
+Los profesionales deben abrir \ruta{ingresar/}, ingresar su usuario y contraseña
+y seleccionar \boton{Ingresar}. Esta cuenta es asignada por el administrador del
+sitio y debe estar relacionada con el registro del profesional correspondiente.
+
+Las cuentas son personales y no deben compartirse entre profesionales. Las
+credenciales deben mantenerse en secreto y no deben enviarse por medios públicos.
+
+\section{Cómo reservar una hora}
+
+Las reservas están disponibles públicamente desde el botón
+\boton{Reservar hora} o desde \ruta{reservar/}. El formulario utiliza el siguiente
+orden:
+
+\subsection{1. Elegir el servicio}
+
+Seleccione uno de los servicios publicados por el salón. Para cada servicio se
+muestra su duración y precio. Los servicios se presentan por categoría, como
+depilación, manos, pies y otros.
+
+Si el servicio no se encuentra disponible, significa que puede estar desactivado
+o que todavía no ha sido registrado en el panel administrativo.
+
+\subsection{2. Elegir una profesional}
+
+El sistema permite seleccionar una profesional específica o la opción
+\textbf{Cualquiera}. Si se elige una profesional, solo se mostrarán sus horas
+disponibles.
+
+Si se selecciona \textbf{Cualquiera}, el sistema buscará la primera hora libre
+según la disponibilidad registrada.
+
+\subsection{3. Seleccionar fecha y hora}
+
+Seleccione una fecha y luego una hora disponible. Las horas ocupadas, fuera del
+horario de trabajo o bloqueadas no se muestran como disponibles.
+
+Si se presenta el mensaje \emph{No hay horas disponibles ese día}, pruebe:
+
+\begin{enumerate}
+    \item Otra fecha.
+    \item Otra profesional.
+    \item Revisar que el servicio haya sido registrado con una duración válida.
+\end{enumerate}
+
+La página permite navegar entre fechas cercanas desde las flechas y botones
+del calendario. No es posible reservar en una fecha anterior al día actual.
+
+\subsection{4. Completar los datos personales}
+
+Debe ingresarse:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Nombre}: obligatorio.
+    \item \textbf{Teléfono}: obligatorio y con formato de nueve dígitos chileno.
+    Por ejemplo: \texttt{9 1234 5678} o \texttt{+56 9 1234 5678}.
+    \item \textbf{Correo electrónico}: opcional.
+\end{itemize}
+
+La aceptación de la política de privacidad es opcional. Si se marca, el sistema
+registra la aceptación y su fecha.
+
+Después de comprobar los datos y mostrar el resumen, seleccione
+\boton{Confirmar reserva}. Si la operación se realiza correctamente, la cita
+aparece como \textbf{pendiente de confirmación}.
+
+Si aparece un error, no envíe nuevamente los datos hasta corregir el campo
+indicado. Las causas más habituales son un teléfono con formato incorrecto,
+un correo no válido o una hora que fue reservada mientras se completaba el
+formulario.
+
+\section{Uso de la agenda por profesionales}
+
+Una vez iniciada la sesión, el profesional puede abrir \ruta{gestion/}. Esta
+sección muestra únicamente las citas asignadas a la cuenta profesional
+autenticada.
+
+\subsection{Consultar la agenda}
+
+La agenda se organiza por fecha y muestra:
+
+\begin{itemize}[leftmargin=*]
+    \item Hora de la cita.
+    \item Nombre y teléfono del cliente.
+    \item Servicio reservado.
+    \item Profesional asignada.
+    \item Estado actual.
+    \item Acciones disponibles.
+\end{itemize}
+
+Puede seleccionarse una fecha con el calendario o desplazarse entre días con
+\boton{←} y \boton{→}. El botón \boton{Hoy} vuelve a la fecha actual.
+
+El resumen indica cuántas citas están activas y cuántas están canceladas para
+ese día.
+
+\subsection{Confirmar una cita}
+
+Cuando una reserva nueva se crea, comienza con el estado \textbf{pendiente}.
+Para confirmarla, seleccione \boton{Confirmar} en la fila correspondiente.
+El estado pasará a \textbf{confirmada}.
+
+\subsection{Cancelar una cita}
+
+Seleccione \boton{Cancelar} en la cita correspondiente. La cita conservará su
+registro, pero aparecerá como \textbf{cancelada} y dejará de considerarse activa.
+
+\subsection{Cerrar la sesión}
+
+Al terminar de utilizar el sistema, seleccione \boton{Cerrar sesión}. Esto evita
+que otra persona pueda consultar la agenda desde el mismo navegador.
+
+\section{Uso del panel de administración}
+
+Los usuarios con permisos administrativos pueden ingresar a \ruta{admin/}.
+Desde la agenda también existe el botón \boton{Administración}.
+
+El panel permite gestionar:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Servicios}: nombre, categoría, precio, duración y estado activo.
+    \item \textbf{Profesionales}: nombre, RUT, usuario asociado, servicios y
+    horarios de trabajo.
+    \item \textbf{Horarios de trabajo}: días y horas en que atiende cada
+    profesional.
+    \item \textbf{Bloqueos}: períodos donde no se pueden reservar horas.
+    \item \textbf{Citas}: consulta y modificación de reservas.
+    \item \textbf{Clientes}: nombre, teléfono, correo y aceptación de privacidad.
+    \item \textbf{Trabajos}: fotografías y descripciones de diseños publicados
+    en la galería.
+\end{itemize}
+
+\subsection{Crear o actualizar un servicio}
+
+Ingrese a \textbf{Servicios}, seleccione \boton{Agregar servicio} o haga clic
+sobre un servicio existente. Complete al menos:
+
+\begin{itemize}[leftmargin=*]
+    \item Nombre.
+    \item Categoría.
+    \item Precio.
+    \item Duración en minutos.
+    \item Estado activo, si el servicio debe aparecer al público.
+\end{itemize}
+
+Un servicio desactivado no debe aparecer en el catálogo público ni estar
+disponible para nuevas reservas.
+
+\subsection{Crear una cuenta para una profesional}
+
+Antes de dar acceso a una profesional, el administrador debe crear:
+
+\begin{enumerate}
+    \item Una cuenta de usuario en \textbf{Usuarios}.
+    \item Un registro de profesional en \textbf{Profesionales}.
+\end{enumerate}
+
+Al crear el profesional se debe:
+
+\begin{itemize}[leftmargin=*]
+    \item Asignarle la cuenta de usuario correspondiente.
+    \item Seleccionar los servicios que puede realizar.
+    \item Activar el registro si puede atender reservas.
+    \item Agregar sus horarios de trabajo.
+\end{itemize}
+
+Cada cuenta debe pertenecer a una sola profesional y no debe reutilizarse.
+
+\subsection{Revisar horarios y bloqueos}
+
+Los horarios indican cuándo puede atender una profesional. Los bloqueos permiten
+indicar reuniones, almuerzos u otros períodos en los que no debe aparecer
+disponibilidad.
+
+Antes de terminar la configuración se recomienda comprobar que:
+
+\begin{itemize}[leftmargin=*]
+    \item El profesional tiene el estado activo.
+    \item El profesional tiene al menos un servicio asignado.
+    \item Existen horarios dentro del rango de atención.
+    \item No existan bloqueos incorrectos o duplicados.
+\end{itemize}
+
+\subsection{Administrar citas desde Django Admin}
+
+En \textbf{Citas} puede consultarse el inicio, cliente, servicio, profesional
+y estado. Los filtros permiten revisar citas por estado o profesional. El
+calendario permite navegar por fecha.
+
+El sistema distingue tres estados:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Estado & Significado \\
+\midrule
+Pendiente & Reserva creada y esperando confirmación. \\
+Confirmada & El profesional confirmó la reserva. \\
+Cancelada & La reserva fue cancelada y no se considera activa. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Gestionar la galería de trabajos}
+
+En \textbf{Trabajos} se pueden agregar fotografías e información de diseños
+realizados. Para que una publicación aparezca en la página pública, debe tener
+la opción activa.
+
+Es recomendable utilizar una imagen clara, con buena resolución y sin datos
+personales visibles.
+
+\section{Privacidad y datos personales}
+
+El sistema solicita nombre y teléfono para identificar a la clienta y asociarla
+a una reserva. El correo electrónico es opcional. No se solicita ni almacena RUT
+de las clientas.
+
+Solo los profesionales autorizados pueden consultar la agenda que les pertenece.
+El panel administrativo permite consultar los datos registrados y el estado de
+aceptación de la política de privacidad.
+
+\subsection{Buenas prácticas}
+
+\begin{itemize}[leftmargin=*]
+    \item No compartir cuentas ni contraseñas.
+    \item Cerrar sesión al terminar.
+    \item Acceder solo desde equipos confiables.
+    \item No publicar fotografías de clientes sin su autorización.
+    \item Revisar la política de privacidad antes de modificar el tratamiento
+    de datos personales.
+    \item Evitar enviar nombres, teléfonos o correos por canales públicos.
+\end{itemize}
+
+\section{Problemas frecuentes}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{5cm}p{8cm}}
+\toprule
+\textbf{Problema} & \textbf{Solución} \\
+\midrule
+No puedo iniciar sesión &
+Verificar usuario y contraseña. Confirmar con el administrador que la cuenta
+existe y que está asociada a un profesional activo. \\
+
+No aparecen profesionales &
+Comprobar que los profesionales están activos y tienen asignado el servicio
+seleccionado. \\
+
+No hay horas disponibles &
+Elegir otra fecha o profesional. Revisar horarios y bloqueos en el panel
+administrativo. \\
+
+No aparece un servicio en la reserva &
+Comprobar que el servicio está activo en \textbf{Servicios}. \\
+
+El sistema rechaza el teléfono &
+Ingresar nueve dígitos chilenos, por ejemplo \texttt{9 1234 5678}. \\
+
+La cita no se confirma &
+Recargar la agenda y confirmar que la reserva pertenece a la profesional
+actual. \\
+
+La galería no muestra una fotografía &
+Comprobar que el trabajo está activo y que su enlace de imagen es válido. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Resumen rápido}
+
+\subsection{Para una clienta}
+
+\begin{enumerate}
+    \item Entrar a \ruta{reservar/}.
+    \item Seleccionar servicio y profesional.
+    \item Elegir fecha y hora.
+    \item Completar nombre y teléfono.
+    \item Confirmar la reserva.
+\end{enumerate}
+
+\subsection{Para una profesional}
+
+\begin{enumerate}
+    \item Ingresar con su cuenta en \ruta{ingresar/}.
+    \item Abrir \ruta{gestion/}.
+    \item Seleccionar el día.
+    \item Revisar las citas.
+    \item Confirmar o cancelar cada reserva.
+    \item Cerrar sesión al terminar.
+\end{enumerate}
+
+\subsection{Para una administradora}
+
+\begin{enumerate}
+    \item Ingresar al panel en \ruta{admin/}.
+    \item Revisar servicios, profesionales y horarios.
+    \item Crear cuentas y asignar profesionales.
+    \item Configurar bloqueos si corresponde.
+    \item Administrar citas y trabajos publicados.
+\end{enumerate}
+
+\end{document}
